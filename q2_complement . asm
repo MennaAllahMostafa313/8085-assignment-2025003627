@@ -1,0 +1,11 @@
+; Q2: Find 1's Complement and 2's Complement of an 8-bit number
+ORG 2000H
+
+LDA 2500H      ; Load 8-bit number into Accumulator
+CMA            ; Get 1's Complement (invert all bits)
+STA 2501H      ; Store 1's Complement at 2501H
+
+ADI 01H        ; Add 01H to get 2's Complement
+STA 2502H      ; Store 2's Complement at 2502H
+
+HLT            ; Halt execution
