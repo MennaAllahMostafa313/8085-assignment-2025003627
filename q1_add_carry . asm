@@ -1,0 +1,17 @@
+; Q1: Add two 8-bit numbers and store Sum and Carry
+ORG 2000H
+
+LDA 2500H      ; Load first 8-bit number into Accumulator
+MOV B, A       ; Move first number to register B
+LDA 2501H      ; Load second 8-bit number into Accumulator
+MVI C, 00H     ; Clear carry counter C = 00H
+ADD B          ; A = A + B
+JNC STORE      ; Jump if no carry
+INR C          ; Increment carry counter if carry occurred
+
+STORE:
+STA 2502H      ; Store Sum at memory location 2502H
+MOV A, C       ; Move carry flag status to A
+STA 2503H      ; Store Carry at memory location 2503H
+
+HLT            ; Halt execution
